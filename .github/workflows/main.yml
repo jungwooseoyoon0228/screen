@@ -73,15 +73,15 @@ jobs:
       - name: SHA256 checksum
         shell: pwsh
         run: |
-          $exe = Get-Item "paket/Ausgabe/SynqX-Setup-${{ steps.ver.outputs.version }}.exe"
+          $exe = Get-Item "paket/Ausgabe/SynqX-Setup-1.7.1.exe"
           $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
           "$hash  $($exe.Name)" | Out-File -Encoding ascii -NoNewline "$($exe.FullName).sha256"
           Write-Host "$hash  $($exe.Name)  ($([math]::Round($exe.Length / 1MB, 1)) MB)"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: SynqX-Setup-${{ steps.ver.outputs.version }}-Korean
+          name: SynqX-Setup-1.7.1-Korean
           path: |
-            paket/Ausgabe/SynqX-Setup-.exe
-            paket/Ausgabe/SynqX-Setup-.exe.sha256
+            paket/Ausgabe/SynqX-Setup-1.7.1.exe
+            paket/Ausgabe/SynqX-Setup-1.7.1.exe.sha256
           retention-days: 14
