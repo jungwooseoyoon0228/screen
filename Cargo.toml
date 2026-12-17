@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = ["crates/app", "crates/airplay", "crates/android", "crates/decoder", "crates/audio", "crates/desktop"]
+# Windows: `cargo build --release` baut wie bisher nur die Windows-App (crates/app).
+# Linux: `cargo build --release -p synqx-desktop` (siehe paket/unix-bauen.sh).
+default-members = ["crates/app", "crates/airplay", "crates/android", "crates/decoder", "crates/audio"]
+
+[workspace.package]
+version = "1.7.1"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"

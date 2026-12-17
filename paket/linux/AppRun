@@ -1,0 +1,4 @@
+#!/bin/sh
+# Start of the SynqX AppImage: the app finds airplay-bridge and android/ next to itself (usr/bin)
+HERE="$(dirname "$(readlink -f "$0")")"
+exec "$HERE/usr/bin/synqx" "$@"

@@ -1,0 +1,22 @@
+[package]
+name = "synqx-desktop"
+description = "SynqX für Linux"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# Programm heißt „synqx“ (im AppImage: usr/bin/synqx)
+[[bin]]
+name = "synqx"
+path = "src/main.rs"
+
+[dependencies]
+airplay = { path = "../airplay" }
+android = { path = "../android" }
+audio = { path = "../audio" }
+decoder = { path = "../decoder" }
+libc = "0.2"
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts", "system_fonts", "clipboard", "x11", "wayland"] }
+# gleiche winit-Version wie eframe; Standard-Funktionen an (u. a. Wayland-Bibliotheken erst zur Laufzeit laden)
+winit = "0.30"
+egui = { version = "0.38", default-features = false }

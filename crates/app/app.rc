@@ -1,0 +1,26 @@
+// Konstanten direkt, damit kein SDK-Header nötig ist
+1 ICON "icon.ico"
+
+1 VERSIONINFO
+FILEVERSION 1,7,1,0
+PRODUCTVERSION 1,7,1,0
+FILEOS 0x40004
+FILETYPE 0x1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040704b0"
+    BEGIN
+      VALUE "FileDescription", "SynqX - iPhone & Android mirroring for Windows"
+      VALUE "ProductName", "SynqX"
+      VALUE "FileVersion", "1.7.1"
+      VALUE "ProductVersion", "1.7.1"
+      VALUE "LegalCopyright", "GPL-3.0-or-later"
+      VALUE "OriginalFilename", "SynqX.exe"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0407, 1200
+  END
+END

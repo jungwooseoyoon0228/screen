@@ -1,0 +1,9 @@
+[package]
+name = "android"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+airplay = { path = "../airplay" }
+qrcodegen = "1.8"

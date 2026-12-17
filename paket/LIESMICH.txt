@@ -1,0 +1,31 @@
+﻿SynqX 1.6.0
+===========
+
+Zeigt dein iPhone (per AirPlay über WLAN) oder Android-Handy auf dem PC an.
+Früher hieß die App „iPhoneSpiegel“.
+
+Verbinden
+1. iPhone und PC müssen im selben Heimnetz sein.
+2. iPhone: Kontrollzentrum öffnen → Bildschirmsynchronisierung → „SynqX“.
+3. Beim ersten Mal die PIN eingeben, die im App-Fenster steht.
+
+Wenn das iPhone „SynqX“ nicht findet
+- Windows-Einstellungen → Netzwerk und Internet → dein Netzwerk → Netzwerkprofil „Privat“.
+  (In „öffentlichen“ Netzen ist der Empfang aus Sicherheitsgründen gesperrt.)
+
+Android-Handy (per USB-Kabel)
+1. Am Handy: Einstellungen → Über das Telefon → 7× auf „Build-Nummer“ tippen.
+2. Einstellungen → System → Entwickleroptionen → „USB-Debugging“ einschalten.
+3. Handy anstecken und „USB-Debugging zulassen“ bestätigen. Das Bild erscheint von selbst.
+Kabellos (ab Android 11): App-Einstellungen → „Android kabellos koppeln“. Am Handy
+Entwickleroptionen → „Kabelloses Debugging“ → „Gerät über QR-Code koppeln“ und scannen.
+
+Bedienung
+- Handy ziehen = Fenster verschieben, an Kante/Ecke ziehen oder Strg + Mausrad = Größe ändern
+- Einstellungen → Gehäusefarbe: Farbe deines iPhones wählen
+- Doppelklick oder F11 = Vollbild, Esc = zurück, Leertaste = Pause
+- Schieberegler-Symbol = Einstellungen, Tray-Symbol unten rechts = Anzeigen/Beenden
+
+Lizenz
+SynqX nutzt UxPlay (GPL-3.0), FFmpeg, scrcpy (Apache-2.0, Ordner android) und adb. Der vollständige Quellcode liegt
+im Installationsordner (Quellcode-*.zip). Lizenztext: LICENSE.txt

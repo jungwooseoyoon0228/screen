@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=SynqX
+GenericName=iPhone & Android Mirroring
+GenericName[de]=iPhone- und Android-Spiegelung
+Comment=Mirror your iPhone or Android phone to this computer
+Comment[de]=iPhone oder Android-Handy auf diesen Computer spiegeln
+Exec=synqx
+Icon=synqx
+Terminal=false
+Categories=AudioVideo;Video;
+StartupWMClass=synqx
