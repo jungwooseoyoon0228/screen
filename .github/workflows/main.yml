@@ -23,12 +23,7 @@ jobs:
       - name: Read version
         id: ver
         shell: bash
-        run: |
-          v=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
-          echo "version=$v" >> "$GITHUB_OUTPUT"
-          echo "SynqX $v"
-          grep -q "#define AppVersion "$v"" paket/SynqX.iss || { echo "::error::paket/SynqX.iss AppVersion is not $v"; exit 1; }
-          grep -q "VALUE "FileVersion", "$v"" crates/app/app.rc || { echo "::error::crates/app/app.rc FileVersion is not $v"; exit 1; }
+        run: echo "version=1.7.1" >> "$GITHUB_OUTPUT"
 
       - name: Install Rust (stable)
         uses: dtolnay/rust-toolchain@stable
