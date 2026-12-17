@@ -1,0 +1,92 @@
+name: Build Windows installer (Korean)
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: build (Windows)
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version
+        id: ver
+        shell: bash
+        run: |
+          v=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "SynqX $v"
+          grep -q "#define AppVersion "$v"" paket/SynqX.iss || { echo "::error::paket/SynqX.iss AppVersion is not $v"; exit 1; }
+          grep -q "VALUE "FileVersion", "$v"" crates/app/app.rc || { echo "::error::crates/app/app.rc FileVersion is not $v"; exit 1; }
+
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          release: false
+          update: false
+          install: >-
+            git make
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-pkgconf
+            mingw-w64-ucrt-x86_64-openssl
+            mingw-w64-ucrt-x86_64-libplist
+
+      - name: Get UxPlay sources (pinned commit)
+        shell: msys2 {0}
+        run: |
+          commit=$(tr -d '[:space:]' < bridge/uxplay-commit.txt)
+          rm -rf ~/UxPlay
+          git clone -q https://github.com/FDH2/UxPlay ~/UxPlay
+          git -C ~/UxPlay -c advice.detachedHead=false checkout -q "$commit"
+          git -C ~/UxPlay log -1 --format='UxPlay %h %ci %s'
+
+      - name: Cache slim FFmpeg
+        uses: actions/cache@v4
+        with:
+          path: C:\msys64\home\runneradmin\ffmpeg-mini
+          key: ffmpeg-mini-${{ hashFiles('bridge/ffmpeg-mini.sh') }}
+
+      - name: Cache Rust build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target/paket
+          key: cargo-${{ hashFiles('Cargo.lock') }}
+
+      - name: Build installer (paket\paket-bauen.bat)
+        shell: cmd
+        run: call paket\paket-bauen.bat
+
+      - name: SHA256 checksum
+        shell: pwsh
+        run: |
+          $exe = Get-Item "paket/Ausgabe/SynqX-Setup-${{ steps.ver.outputs.version }}.exe"
+          $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  $($exe.Name)" | Out-File -Encoding ascii -NoNewline "$($exe.FullName).sha256"
+          Write-Host "$hash  $($exe.Name)  ($([math]::Round($exe.Length / 1MB, 1)) MB)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SynqX-Setup-${{ steps.ver.outputs.version }}-Korean
+          path: |
+            paket/Ausgabe/SynqX-Setup-.exe
+            paket/Ausgabe/SynqX-Setup-.exe.sha256
+          retention-days: 14
